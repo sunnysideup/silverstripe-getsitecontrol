@@ -5,9 +5,10 @@ namespace Sunnysideup\GetSiteControl\Extensions;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\LiteralField;
 use SilverStripe\Forms\TextField;
-use SilverStripe\ORM\DataExtension;
 
-class SiteConfigExtension extends DataExtension
+use SilverStripe\Core\Extension;
+
+class SiteConfigExtension extends Extension
 {
     private static $db = [
         'GetSiteControlAPI' => 'Varchar(30)',

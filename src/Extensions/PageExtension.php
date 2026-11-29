@@ -3,13 +3,14 @@
 namespace Sunnysideup\GetSiteControl\Extensions;
 
 use SilverStripe\CMS\Model\RedirectorPage;
-use SilverStripe\CMS\Model\SiteTreeExtension;
+
+use SilverStripe\Core\Extension;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\ErrorPage\ErrorPage;
 use SilverStripe\Forms\CheckboxField;
 use SilverStripe\Forms\FieldList;
 
-class PageExtension extends SiteTreeExtension
+class PageExtension extends Extension
 {
     private static $db = [
         'ActiveGetSiteControl' => 'Boolean(1)',
@@ -56,7 +57,7 @@ class PageExtension extends SiteTreeExtension
         $included = Config::inst()->get(PageExtension::class, 'page_classes_included_from_get_site_control');
         if (! empty($included)) {
             foreach ($included as $className) {
-                if ($this instanceof $className) {
+                if ($this->getOwner() instanceof $className) {
                     return true;
                 }
             }
@@ -66,7 +67,7 @@ class PageExtension extends SiteTreeExtension
 
         $excluded = Config::inst()->get(PageExtension::class, 'page_classes_excluded_from_get_site_control');
         foreach ($excluded as $className) {
-            if ($this instanceof $className) {
+            if ($this->getOwner() instanceof $className) {
                 return false;
             }
         }

@@ -57,7 +57,7 @@ class PageExtension extends Extension
         $included = Config::inst()->get(PageExtension::class, 'page_classes_included_from_get_site_control');
         if (! empty($included)) {
             foreach ($included as $className) {
-                if ($this instanceof $className) {
+                if ($this->getOwner() instanceof $className) {
                     return true;
                 }
             }
@@ -67,7 +67,7 @@ class PageExtension extends Extension
 
         $excluded = Config::inst()->get(PageExtension::class, 'page_classes_excluded_from_get_site_control');
         foreach ($excluded as $className) {
-            if ($this instanceof $className) {
+            if ($this->getOwner() instanceof $className) {
                 return false;
             }
         }

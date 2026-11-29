@@ -7,7 +7,6 @@ use SilverStripe\View\Requirements;
 use SilverStripe\Core\Extension;
 
 
-//todo: add Extension use statement
 
 class PageControllerExtension extends Extension
 {

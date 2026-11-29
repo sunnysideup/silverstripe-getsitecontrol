@@ -3,7 +3,16 @@
 namespace Sunnysideup\GetSiteControl\Extensions;
 
 use SilverStripe\CMS\Model\RedirectorPage;
-use SilverStripe\CMS\Model\SiteTreeExtension;
+
+/**
+  * ### @@@@ START REPLACEMENT @@@@ ###
+  * WHY: automated upgrade
+  * OLD: SilverStripe\CMS\Model\SiteTreeExtension
+  * NEW: SilverStripe\Core\Extension ...  (COMPLEX)
+  * EXP: Removed deprecated class SilverStripe\CMS\Model\SiteTreeExtension - subclass SilverStripe\Core\Extension instead. See: https://docs.silverstripe.org/en/6/changelogs/6.0.0/
+  * ### @@@@ STOP REPLACEMENT @@@@ ###
+  */
+use SilverStripe\Core\Extension;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\ErrorPage\ErrorPage;
 use SilverStripe\Forms\CheckboxField;

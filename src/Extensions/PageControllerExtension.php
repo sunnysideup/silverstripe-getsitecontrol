@@ -17,7 +17,7 @@ class PageControllerExtension extends Extension
             $this->IsGetSiteControlPage()
         ) {
             Requirements::javascript(
-                '//l.getsitecontrol.com/' . SiteConfig::current_site_config()->GetSiteControlAPI . '.js',
+                '//l.getsitecontrol.com/' . preg_replace('/[^A-Za-z0-9_-]/', '', (string) SiteConfig::current_site_config()->GetSiteControlAPI) . '.js',
                 [
                     'async' => true,
                 ]
@@ -32,7 +32,7 @@ class PageControllerExtension extends Extension
         }
 
         return
-            $this->getOwner()->IsGetSiteControlEnabledOnPageLevel() &&
+            $this->getOwner()->dataRecord->IsGetSiteControlEnabledOnPageLevel() &&
             $this->getOwner()->dataRecord->ActiveGetSiteControl
         ;
     }

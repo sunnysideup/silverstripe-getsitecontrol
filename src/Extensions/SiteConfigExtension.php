@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Sunnysideup\GetSiteControl\Extensions;
 
 use SilverStripe\Forms\FieldList;
